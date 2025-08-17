@@ -1,0 +1,171 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background: #0d1117;
+  color: #fff;
+  font-family: 'Space Mono', monospace;
+  overflow-x: hidden;
+  cursor: none;
+  scroll-behavior: smooth;
+}
+a {
+  color: #79c0ff;
+  text-decoration: none;
+}
+code {
+  background: #161b22;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #79c0ff;
+}
+ul {
+  padding-left: 1.5rem;
+}
+.section {
+  padding: 4rem 2rem;
+  background: #161b22;
+  z-index: 1;
+}
+
+/* Cursor */
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
+.cursor-dot {
+  width: 12px;
+  height: 12px;
+  background: white;
+}
+.cursor-ring {
+  width: 60px;
+  height: 60px;
+  border: 3px solid #10408d;
+  box-shadow: 0 0 15px #10408d;
+}
+
+/* Canvas */
+#techCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(13,17,23,0.9);
+  z-index: 100;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.nav-links a {
+  margin: 0 1rem;
+  color: white;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover {
+  color: #10408d;
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: 6rem;
+}
+.hero .content {
+  max-width: 800px;
+}
+.hello-bg {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 5rem;
+  font-family: 'Dancing Script', cursive;
+  color: rgba(255, 255, 255, 0.08);
+  z-index: 0;
+}
+h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.typing-text {
+  color: #10408d;
+}
+p {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+
+/* Glitch */
+.glitch {
+  position: relative;
+  color: white;
+  animation: glitch-skew 1s infinite alternate;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 red;
+  animation: glitch-anim-1 2s infinite alternate;
+}
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 blue;
+  animation: glitch-anim-2 1.5s infinite alternate;
+}
+@keyframes glitch-skew {
+  0%, 100% { transform: skew(0deg); }
+  50% { transform: skew(0.5deg); }
+}
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(0% 0 100% 0); }
+  100% { clip-path: inset(80% 0 10% 0); }
+}
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(80% 0 10% 0); }
+  100% { clip-path: inset(0% 0 100% 0); }
+}
+
+/* Resume */
+.resume-frame {
+  width: 90%;
+  max-width: 800px;
+  height: 90vh;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 0 15px rgba(16, 64, 141, 0.3);
+}

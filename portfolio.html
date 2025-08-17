@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vijay Naik Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Dancing+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Canvas Background -->
+  <canvas id="techCanvas"></canvas>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">VN</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="hero">
+    <div class="content">
+      <div class="hello-bg">Hello there</div>
+      <h1 class="glitch" data-text="MALOTH VIJAY NAIK">MALOTH VIJAY NAIK</h1>
+      <h2><span>I am </span><span class="typing-text"></span></h2>
+      <p>
+        Welcome to my portfolio website, where technology and creativity converge. As a <code>Full Stack Developer</code> specializing in the <code>MERN</code> stack and a student at IIT Bombay, I bring a unique set of skills to every project.
+      </p>
+      <p>
+        I love building dashboards and interfaces. View my <code>Skills</code>, <code>Projects</code>, <code>Resume</code>, <code>Contact</code>.
+      </p>
+      <p>Email: <code>itsmevijaynaik@gmail.com</code></p>
+    </div>
+  </main>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p>I am Vijay Naik, passionate about full-stack development and creating intuitive user experiences. I thrive on solving real-world problems through technology.</p>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <ul>
+      <li>JavaScript / TypeScript</li>
+      <li>React / Node.js / Express</li>
+      <li>MongoDB / MySQL</li>
+      <li>Git / Docker / GitHub</li>
+      <li>HTML / CSS / Tailwind</li>
+    </ul>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <ul>
+      <li><strong>Dashboard Builder:</strong> Built interactive dashboards with MERN</li>
+      <li><strong>Portfolio Website:</strong> Responsive site showcasing my work</li>
+      <li><strong>Resume Parser:</strong> ML-based resume analyzer using Python</li>
+    </ul>
+  </section>
+
+  <!-- Resume Section -->
+  <section id="resume" class="section">
+    <h2>Resume</h2>
+    <iframe src="Resume.pdf" class="resume-frame" frameborder="0"></iframe>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <p>Email: <code>itsmevijaynaik@gmail.com</code></p>
+    <p>Instagram: <code>@_.vijay.naik._</code></p>
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+    const roles = ["Software Developer", "Full Stack Developer"];
+    let i = 0, j = 0, isDeleting = false;
+    const textSpan = document.querySelector(".typing-text");
+
+    function typeEffect() {
+      const current = roles[i];
+      textSpan.textContent = current.substring(0, j);
+      if (!isDeleting && j < current.length) {
+        j++;
+        setTimeout(typeEffect, 100);
+      } else if (isDeleting && j > 0) {
+        j--;
+        setTimeout(typeEffect, 50);
+      } else {
+        isDeleting = !isDeleting;
+        if (!isDeleting) i = (i + 1) % roles.length;
+        setTimeout(typeEffect, 1000);
+      }
+    }
+    document.addEventListener("DOMContentLoaded", typeEffect);
+
+    const dot = document.querySelector(".cursor-dot");
+    const ring = document.querySelector(".cursor-ring");
+    let mouseX = 0, mouseY = 0;
+
+    document.addEventListener("mousemove", e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = mouseX + "px";
+      dot.style.top = mouseY + "px";
+    });
+
+    function animateRing() {
+      const ringX = parseFloat(ring.style.left || 0);
+      const ringY = parseFloat(ring.style.top || 0);
+      ring.style.left = ringX + (mouseX - ringX) * 0.15 + "px";
+      ring.style.top = ringY + (mouseY - ringY) * 0.15 + "px";
+      requestAnimationFrame(animateRing);
+    }11
+    animateRing();
+
+    const canvas = document.getElementById("techCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const dots = Array.from({ length: 80 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      dx: (Math.random() - 0.5),
+      dy: (Math.random() - 0.5)
+    }));
+
+    function drawLines() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "rgba(16,64,141,0.2)";
+      dots.forEach((a, i) => {
+        for (let j = i + 1; j < dots.length; j++) {
+          const b = dots[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 100) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+        a.x += a.dx;
+        a.y += a.dy;
+        if (a.x < 0 || a.x > canvas.width) a.dx *= -1;
+        if (a.y < 0 || a.y > canvas.height) a.dy *= -1;
+      });
+      requestAnimationFrame(drawLines);
+    }
+
+    drawLines();
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+</body>
+</html>
+
